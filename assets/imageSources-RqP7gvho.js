@@ -1,0 +1,1 @@
+function e(e){e&&queueMicrotask(()=>{if(!e.isConnected)for(let t of e.querySelectorAll(`img`))t.currentSrc.startsWith(`blob:`)&&URL.revokeObjectURL(t.currentSrc),t.removeAttribute(`srcset`),t.removeAttribute(`sizes`),t.removeAttribute(`src`)})}export{e as t};
