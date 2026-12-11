@@ -1,0 +1,1 @@
+import{o as e,y as t}from"./index-D_q0JR3k.js";import{t as n}from"./workTransition-D0RmjMhD.js";var r=e();function i(){let e=t(e=>e.setWorkView);return(0,r.jsxs)(`button`,{type:`button`,className:`wv__back`,onClick:()=>{n(()=>e(null))},children:[(0,r.jsx)(`span`,{children:`←`}),` BACK TO FOLDERS`]})}export{i as t};
