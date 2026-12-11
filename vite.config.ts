@@ -3,8 +3,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
-// GitHub Pages 项目地址是 /locker-folio/。本地开发仍走站点根路径。
-const base = process.env.GITHUB_PAGES === '1' ? '/locker-folio/' : '/'
+// GitHub Pages 项目地址是 /vicky/。本地开发仍走站点根路径。
+const base = process.env.GITHUB_PAGES === '1' ? '/vicky/' : '/'
 
 export default defineConfig({
   base,

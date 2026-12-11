@@ -1,5 +1,5 @@
 {
-  "name": "locker-folio",
+  "name": "vicky",
   "compatibility_date": "2026-08-21",
   // 纯静态站：没有 Worker 脚本，只把 vite 的产物目录整体托管。
   "assets": {

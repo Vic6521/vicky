@@ -12,7 +12,7 @@ export const CREDIT = {
   platform: '小红书',
   originUrl:
     'https://www.xiaohongshu.com/discovery/item/6a852ae7000000002500b24e',
-  repoUrl: 'https://github.com/qzz0518/locker-folio',
+  repoUrl: 'https://github.com/Vic6521/vicky',
 }
 
 /* ── 顶部导航 ─────────────────────────────────────────── */
