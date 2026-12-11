@@ -1,0 +1,87 @@
+.aw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 72px 36px 36px;
+  background: #f6f4f1;
+  overflow: auto;
+}
+
+.aw__heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #c45b78;
+}
+
+.aw__board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 280px);
+  gap: 22px;
+  width: min(1180px, 100%);
+  height: min(680px, calc(100vh - 150px));
+  min-height: 420px;
+}
+
+.aw__wide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.aw__tall {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.aw__card {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aw__card img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(90, 55, 70, 0.14);
+}
+
+.aw__tall .aw__card {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 800px) {
+  .aw {
+    justify-content: flex-start;
+  }
+
+  .aw__board {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+
+  .aw__wide {
+    height: 72vh;
+  }
+
+  .aw__tall {
+    height: 62vh;
+  }
+}
