@@ -1,0 +1,262 @@
+<mxfile host="app.diagrams.net" agent="lingshu-portfolio" version="22.1.0">
+  <diagram id="rag" name="RAG 架构">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="灵枢 RAG 知识库与问答架构图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=22;fontColor=#214f3f;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="基于通义千问多模态 + RAG 的中医体质辅助问答（日常健康管理参考，不能替代诊断）" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#5d7a62;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="56" width="1520" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" value="用户" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#2b5543;align=center;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="80" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ask" value="中医体质 / 调护问题&amp;#xa;如：最近总是怕冷、容易疲倦？" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#2b5543;align=center;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="160" y="140" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="eng" value="大模型推理引擎（LLM + RAG）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef3ea;strokeColor=#b7c6b4;dashed=1;dashPattern=8 8;verticalAlign=top;fontSize=13;fontColor=#5d7a62;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="400" y="108" width="820" height="154" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="1 问题分析与提示构建&amp;#xa;· 意图识别&amp;#xa;· 关键词抽取" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="418" y="142" width="180" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="2 检索 Retrieval&amp;#xa;· 向量检索 Top-K&amp;#xa;· 关键词检索&amp;#xa;· 过滤与重排 Rerank" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="618" y="142" width="180" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="3 上下文增强 RAG&amp;#xa;· 注入检索知识片段&amp;#xa;· 控制上下文长度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="818" y="142" width="180" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="4 大模型生成&amp;#xa;通义千问多模态&amp;#xa;结构化报告" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1018" y="142" width="180" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="out" value="输出结果&amp;#xa;· 回答内容&amp;#xa;· 参考依据（来源）&amp;#xa;· 建议与注意事项" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="132" width="180" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="user" target="ask">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="ask" target="s1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="s4" target="out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1" value="知识数据源" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#5d7a62;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="310" width="220" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="k1" value="中医经典文献" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="344" width="220" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="k2" value="《女科经纶》" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="402" width="220" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="k3" value="《黄帝内经》" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="460" width="220" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="k4" value="专业调护资料" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="518" width="220" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" value="知识处理与向量化" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#5d7a62;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="330" y="310" width="230" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1" value="文档解析　PDF / OCR / 去噪" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="330" y="344" width="230" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="Chunk 切分　章节 / 段落 / 语义边界" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="330" y="402" width="230" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="Embedding　文本 → 语义向量" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="330" y="460" width="230" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" value="Metadata　书名、章节、页码、类别" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="330" y="518" width="230" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" value="向量数据库（RAG 核心）" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#5d7a62;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="620" y="310" width="280" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="向量索引" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=18;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;fontSize=14;fontStyle=1;fontFamily=Helvetica;align=center;" vertex="1" parent="1">
+          <mxGeometry x="650" y="360" width="220" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="l4" value="辅助组件" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontColor=#5d7a62;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="980" y="310" width="240" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="检查结果筛选&amp;#xa;提升检索相关性" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="980" y="344" width="240" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="Prompt 模板&amp;#xa;体质评估 / 调护建议专用" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="980" y="418" width="240" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="安全与合规&amp;#xa;可追溯 · 仅健康管理参考&amp;#xa;不适请就医" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="980" y="492" width="240" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="评估：Recall@K / Precision@K / MRR / Faithfulness / 引用准确率。手册中 92% 为知识召回率，不是回答准确率。" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontColor=#5a6a7a;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="60" y="590" width="1160" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="p4" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="db" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;dashed=1;dashPattern=6 6;" edge="1" parent="1" source="s3" target="a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="agent" name="Agent 工作流">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="灵枢 AI Agent 构建——核心重点" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=22;fontColor=#214f3f;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="一个 Agent 统一调度，多个专业工具协同执行" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontColor=#5d7a62;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="56" width="1520" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1" value="① 多模态输入层&amp;#xa;接收需求&amp;#xa;文本、面部/舌象图片、周期记录、运动数据" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="360" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" value="② Agent 决策层&amp;#xa;理解与调度&amp;#xa;意图识别、风险判断、上下文、任务规划" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="430" y="110" width="360" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" value="③ 专业工具层&amp;#xa;执行任务&amp;#xa;RAG、视觉模型、周期引擎、推荐、运动算法" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="820" y="110" width="360" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="l4" value="④ 输出反馈层&amp;#xa;整合结果&amp;#xa;结构化报告、建议、风险提示、反馈记录" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="110" width="350" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="le1" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="l1" target="l2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="le2" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="l2" target="l3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="le3" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="l3" target="l4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="i1" value="意图识别&amp;#xa;体质评估→视觉　问答→RAG　周期→规则+RAG&amp;#xa;情绪→推荐　运动→ML Kit+DTW　综合→多工具" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="760" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="i2" value="上下文管理&amp;#xa;基础 / 体质 / 周期 / 偏好档案&amp;#xa;用户 ID 关联历史，授权后按需读取" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="820" y="250" width="740" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="plan" value="任务规划例：最近睡不好且快来例假 → 体质报告 → 周期记录 → 规则计算阶段 → RAG → LLM 整合 → 方案与风险提示" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#2b5543;align=center;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="370" width="1520" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="fc" value="Function Calling：判断任务 → 工具名与参数 → 校验权限 → 调用接口 → 结构化结果 → LLM 整合输出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#2b5543;align=center;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="442" width="1520" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="roles" value="分工：LLM 理解规划生成　·　Agent 调度协同　·　Function Calling 连工具　·　RAG 检索　·　规则引擎算周期　·　数据库存档案　·　专业算法识别纠错" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="508" width="1520" height="56" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="mods" name="四大模块流程">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="四大模块技术应用与重点流程" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=22;fontColor=#214f3f;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="望闻问切&amp;#xa;Qwen 多模态 + RAG + Agent&amp;#xa;面舌图片理解，结合问诊与中医知识，生成体质辅助评估" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="370" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="女神专区&amp;#xa;Agent + RAG + 规则引擎&amp;#xa;体质报告、周期阶段与偏好，生成个性化调理计划" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="430" y="80" width="370" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="心灵栖息地&amp;#xa;Agent + 内容匹配 + 媒体服务&amp;#xa;理解情绪需求，匹配五音与冥想，组织舒缓体验" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="820" y="80" width="370" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4" value="智能运动纠错&amp;#xa;ML Kit + DTW + 滑动窗口&amp;#xa;关键点序列对齐标准动作，实时反馈偏差" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="80" width="350" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="f1" value="望闻问切：上传面/舌图片 → 图像质量检测 → Qwen 多模态理解 → 提取可观察特征 → RAG 检索中医知识 → Agent 整合 → 结构化辅助评估报告" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#2b5543;align=center;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="1520" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2" value="女神专区：读取体质报告 → 周期日期 → 规则引擎计算阶段 → RAG 检索调理知识 → LLM 生成饮食/运动/茶饮建议 → 保存计划。规则计算，RAG 给知识，LLM 生成，Agent 协调。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#2b5543;align=center;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="290" width="1520" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" value="运动纠错：摄像头 → ML Kit 关键点 → 滑动窗口序列 → DTW 动态时间规整 → 匹配程度 → 纠错反馈。DTW 解决快慢不同、序列长度不一致，用动态规划找最优对齐路径。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#2b5543;align=center;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="1520" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="f4" value="评估只报指标名称，不编造未公开分数：特征识别 Macro-F1、Kappa、图片可用率、引用准确率、端到端报告合格率。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="1520" height="44" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="loop" name="评估闭环">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="分层评估与 Badcase 优化闭环" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=22;fontColor=#214f3f;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="b1" value="RAG&amp;#xa;Recall@K　Precision@K　MRR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="280" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2" value="LLM&amp;#xa;事实一致　引用准确　内容完整" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="340" y="90" width="280" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="b3" value="Agent&amp;#xa;意图路由　工具成功率　任务完成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="640" y="90" width="300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="b4" value="多模态 / 系统&amp;#xa;Macro-F1　延迟　端到端合格率" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="960" y="90" width="320" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="1 发现错误回答" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="2 定位问题环节" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="270" y="230" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="3 分析根因" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#3e5346;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="500" y="230" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="4 针对性优化" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="710" y="230" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="5 固定测试集回归" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="940" y="230" width="210" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="6 对比版本效果" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5d4bc;strokeColor=#8fa889;fontColor=#2b5543;align=left;verticalAlign=top;spacingLeft=10;spacingRight=8;spacingTop=8;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="230" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ce0" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="c1" target="c2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ce1" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ce2" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ce3" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="c4" target="c5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ce4" style="endArrow=block;html=1;strokeColor=#8fa889;strokeWidth=1.4;endFill=1;endSize=6;" edge="1" parent="1" source="c5" target="c6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ex" value="检索不到 → 优化 Chunk / Embedding / 检索策略&amp;#xa;检索对但回答错 → 优化 Prompt 与生成约束&amp;#xa;工具调用错误 → 优化意图路由与参数校验&amp;#xa;输出不稳定 → 优化 JSON Schema 与异常处理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f6f0;strokeColor=#d4ddd0;fontColor=#2b5543;align=center;verticalAlign=middle;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="1340" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
