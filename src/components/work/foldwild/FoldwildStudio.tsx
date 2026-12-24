@@ -88,50 +88,9 @@ function siteHref(path: string) {
 }
 
 function projectLinks(item: Item): ItemLink[] {
-  const own = item.links?.length
-    ? item.links
-    : item.project.href
-      ? [{ href: item.project.href, label: item.project.hrefLabel ?? '打开链接' }]
-      : []
-  if (!item.site) return own
-  return [{ href: siteHref(item.site), label: '打开作品网页' }, ...own]
-}
-
-function SiteEmbed({
-  src,
-  title,
-  full,
-  onFull,
-}: {
-  src: string
-  title: string
-  full: boolean
-  onFull: (next: boolean) => void
-}) {
-  return (
-    <section className={full ? 'fw-site is-full' : 'fw-site'} data-lenis-prevent>
-      <p className="fw-kicker">作品网页</p>
-      <h2>把整站放进这一页</h2>
-      <p className="fw-lead">
-        灵枢 AI 的产品设计作品集就嵌在下面，可以直接滚动浏览项目背景、功能、开发调试和一日四候的使用故事。
-      </p>
-      <div className="fw-site__frame">
-        <div className="fw-site__bar">
-          <i />
-          <i />
-          <i />
-          <span>vic6521.github.io/vicky/lingshu</span>
-          <button type="button" onClick={() => onFull(!full)}>
-            {full ? '退出全屏' : '全屏浏览'}
-          </button>
-          <a href={src} target="_blank" rel="noreferrer">
-            新窗口
-          </a>
-        </div>
-        <iframe src={src} title={title} loading="eager" referrerPolicy="same-origin" />
-      </div>
-    </section>
-  )
+  if (item.links?.length) return item.links
+  if (!item.project.href) return []
+  return [{ href: item.project.href, label: item.project.hrefLabel ?? '打开链接' }]
 }
 
 export default function FoldwildStudio() {
@@ -142,17 +101,17 @@ export default function FoldwildStudio() {
   const contentRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<Stage | null>(null)
   const handlers = useRef<Handlers>({ onIndex: () => {}, onOpen: () => {} })
-  const ui = useRef({ page: false, menu: false, index: 0, siteFull: false })
+  const ui = useRef({ page: false, menu: false, index: 0 })
 
   const [index, setIndex] = useState(0)
   const [pageOn, setPageOn] = useState(false)
   const [menu, setMenu] = useState(false)
   const [hover, setHover] = useState<number | null>(null)
-  const [siteFull, setSiteFull] = useState(false)
 
-  ui.current = { page: pageOn, menu, index, siteFull }
+  ui.current = { page: pageOn, menu, index }
   const item = ITEMS[index]
   const links = projectLinks(item)
+  const siteOn = pageOn && !!item.site
 
   useEffect(() => {
     const id = 'fw-figtree'
@@ -201,12 +160,6 @@ export default function FoldwildStudio() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (ui.current.siteFull) {
-          setSiteFull(false)
-          e.preventDefault()
-          e.stopPropagation()
-          return
-        }
         if (ui.current.menu) {
           setMenu(false)
           e.preventDefault()
@@ -234,7 +187,7 @@ export default function FoldwildStudio() {
   }, [])
 
   useEffect(() => {
-    if (!pageOn || !pageRef.current || !contentRef.current) return
+    if (!pageOn || item.site || !pageRef.current || !contentRef.current) return
     const lenis = new Lenis({
       wrapper: pageRef.current,
       content: contentRef.current,
@@ -249,14 +202,12 @@ export default function FoldwildStudio() {
 
   function leavePage() {
     const next = ui.current.index
-    setSiteFull(false)
     setPageOn(false)
     stageRef.current?.returnHome(next)
   }
 
   function openItem(next: number) {
     setMenu(false)
-    setSiteFull(false)
     setIndex(next)
     if (!pageOn) stageRef.current?.discover()
     else pageRef.current?.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
@@ -307,27 +258,31 @@ export default function FoldwildStudio() {
         ))}
       </div>
 
-      <button type="button" className="fw-logo" onClick={onLogo} aria-label="返回">
-        <svg viewBox="0 0 22 22" aria-hidden>
-          <path d="M4 19 L11 3 L18 19 Z" fill="currentColor" />
-          <path d="M11 19 L16 4 L21 19 Z" fill="currentColor" opacity="0.45" />
-        </svg>
-        <span>
-          <b>项目</b>
-          <b>作品</b>
-        </span>
-      </button>
+      {!siteOn && (
+        <>
+          <button type="button" className="fw-logo" onClick={onLogo} aria-label="返回">
+            <svg viewBox="0 0 22 22" aria-hidden>
+              <path d="M4 19 L11 3 L18 19 Z" fill="currentColor" />
+              <path d="M11 19 L16 4 L21 19 Z" fill="currentColor" opacity="0.45" />
+            </svg>
+            <span>
+              <b>项目</b>
+              <b>作品</b>
+            </span>
+          </button>
 
-      <button
-        type="button"
-        className={menu ? 'fw-burger is-open' : 'fw-burger'}
-        aria-label={menu ? '关闭菜单' : '打开菜单'}
-        aria-expanded={menu}
-        onClick={() => setMenu((v) => !v)}
-      >
-        <em />
-        <i />
-      </button>
+          <button
+            type="button"
+            className={menu ? 'fw-burger is-open' : 'fw-burger'}
+            aria-label={menu ? '关闭菜单' : '打开菜单'}
+            aria-expanded={menu}
+            onClick={() => setMenu((v) => !v)}
+          >
+            <em />
+            <i />
+          </button>
+        </>
+      )}
 
       {!pageOn && (
         <div className="fw-foot">
@@ -359,7 +314,16 @@ export default function FoldwildStudio() {
         </UvAetherButton>
       </div>
 
-      {pageOn && (
+      {siteOn && item.site && (
+        <div className="fw-replace">
+          <button type="button" className="fw-replace__back" onClick={leavePage}>
+            ← 项目作品
+          </button>
+          <iframe src={siteHref(item.site)} title={item.project.title} />
+        </div>
+      )}
+
+      {pageOn && !item.site && (
         <div className="fw-page" ref={pageRef}>
           <div className="fw-page__in" ref={contentRef}>
             <div className="fw-back">
@@ -397,14 +361,6 @@ export default function FoldwildStudio() {
                 <p className="fw-lead">{item.project.summary}</p>
               </div>
             </header>
-            {item.site && (
-              <SiteEmbed
-                src={siteHref(item.site)}
-                title={item.project.title}
-                full={siteFull}
-                onFull={setSiteFull}
-              />
-            )}
             {item.steps && (
               <section className="fw-process">
                 <h2>软件工程实践全流程</h2>
@@ -513,6 +469,7 @@ export default function FoldwildStudio() {
         </div>
       )}
 
+      {!siteOn && (
       <div className={menu ? 'fw-menu is-on' : 'fw-menu'} aria-hidden={!menu}>
         <div className="fw-preview" style={{ background: preview.card }}>
           <Pins item={preview} />
@@ -537,6 +494,7 @@ export default function FoldwildStudio() {
           ))}
         </nav>
       </div>
+      )}
     </div>
   )
 }
