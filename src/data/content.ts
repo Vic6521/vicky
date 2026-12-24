@@ -394,10 +394,10 @@ export const WEBSITES = [
     slug: 'LINGSHU / AI',
     title: ['灵枢', '健康智能体'],
     kicker: 'AI 产品 · 全栈',
-    desc: '端云协同的中医多模态女性身心健康智能体，演示资料在网盘。',
+    desc: '端云协同的中医多模态女性身心健康智能体。作品网页就在本站里。',
     cover: '/mine/jiagou.png',
     glow: '#f2d49a',
-    href: 'https://pan.baidu.com/s/1t3efdeFwmLrtnTwyWfAlSA?pwd=qaav',
+    href: '/lingshu/index.html',
   },
   {
     no: '02',

@@ -158,7 +158,11 @@ export default function WebsiteCarousel() {
               cur.href 目前是占位 '#'（见 content.ts），所以标 aria-disabled */}
           <a
             className="wsc__open"
-            href={cur.href}
+            href={
+              cur.href.startsWith('/') && !cur.href.startsWith('//')
+                ? `${import.meta.env.BASE_URL}${cur.href.slice(1)}`
+                : cur.href
+            }
             target="_blank"
             rel="noreferrer"
             tabIndex={open ? 0 : -1}

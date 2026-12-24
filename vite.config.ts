@@ -8,6 +8,8 @@ const base = process.env.GITHUB_PAGES === '1' ? '/vicky/' : '/'
 
 export default defineConfig({
   base,
+  // 只有 / 一条路由。关掉 SPA fallback，否则 /lingshu/ 会吃到柜体首页。
+  appType: 'mpa',
   plugins: [react()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

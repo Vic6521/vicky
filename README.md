@@ -2,7 +2,7 @@
 
 首屏是储物柜 3D 场景。四个可点击热区仍是 ABOUT / SKILLS / SELECTED WORK / CONTACT。
 
-作品区已经换成原来的项目、影像、证书和链接。个人信息、个人技能、联系方式先留着「待补充」，等文案到了再写进 `src/data/content.ts`。原来的静态页面在 `legacy/`，图片和视频原件在 `assets/`，页面实际读取的是 `public/mine/` 里的副本。
+作品区已经换成原来的项目、影像、证书和链接。SELECTED WORK › 全栈开发 APP 里嵌着完整的灵枢作品网页（`public/lingshu/`，线上即 `/vicky/lingshu/`）。原来的静态页面在 `legacy/`，图片和视频原件在 `assets/`，页面实际读取的是 `public/mine/` 里的副本。
 
 ```bash
 npm install

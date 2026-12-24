@@ -821,6 +821,120 @@
   }
 }
 
+.fw-site {
+  position: relative;
+  z-index: 6;
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto calc(56 * var(--u));
+  text-align: center;
+}
+
+.fw-site h2 {
+  margin: 8px 0 16px;
+  font-family: 'Noto Sans SC', Figtree, sans-serif;
+  font-size: max(28px, calc(40 * var(--u)));
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.fw-site__frame {
+  margin-top: calc(28 * var(--u));
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fcfbf7;
+  box-shadow: 0 28px 80px rgba(29, 27, 46, 0.16);
+  text-align: left;
+}
+
+.fw-site__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #efe8dc;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.fw-site__bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d9cbb8;
+}
+
+.fw-site__bar i:nth-child(1) {
+  background: #e8b4a8;
+}
+
+.fw-site__bar i:nth-child(2) {
+  background: #e2c48a;
+}
+
+.fw-site__bar i:nth-child(3) {
+  background: #b7c9a6;
+}
+
+.fw-site__bar span {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #faf6f0;
+  color: #6b6458;
+  line-height: 26px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fw-site__bar button,
+.fw-site__bar a {
+  flex: none;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #1d1b2e;
+}
+
+.fw-site iframe {
+  display: block;
+  width: 100%;
+  height: min(86vh, 980px);
+  border: 0;
+  background: #fcfbf7;
+}
+
+.fw-site.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: #1d1b2e;
+}
+
+.fw-site.is-full h2,
+.fw-site.is-full .fw-kicker,
+.fw-site.is-full .fw-lead {
+  display: none;
+}
+
+.fw-site.is-full .fw-site__frame {
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.fw-site.is-full iframe {
+  height: calc(100vh - 44px);
+}
+
 .fw-preface,
 .fw-process {
   width: min(1080px, calc(100% - 48px));
@@ -960,5 +1074,13 @@
 @media (max-width: 900px) {
   .fw-steps {
     grid-template-columns: 1fr;
+  }
+
+  .fw-site__bar span {
+    display: none;
+  }
+
+  .fw-site iframe {
+    height: 78vh;
   }
 }

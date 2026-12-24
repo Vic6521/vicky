@@ -84,6 +84,8 @@ export type Item = {
   steps?: ProcessStep[]
   blogs?: ProcessBlog[]
   showMap?: boolean
+  /** 嵌在详情页里的完整作品网页，相对站点根路径 */
+  site?: string
 }
 
 const project = (no: string) => PROJECTS.find((p) => p.no === no)!
@@ -158,6 +160,7 @@ export const ITEMS: Item[] = [
     id: 'lingshu',
     tab: '全栈开发APP',
     lines: ['全栈开发', 'APP'],
+    site: 'lingshu/index.html',
     sheet: 's2',
     page: SKILL_COLORS[1].page,
     card: SKILL_COLORS[1].card,
